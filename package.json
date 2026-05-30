@@ -1,6 +1,7 @@
 {
   "name": "leallang",
   "displayName": "LealLang",
+  "publisher": "swellshinider",
   "description": "Syntax highlighting for LealLang (.ll) files",
   "version": "0.1.0",
   "engines": {
