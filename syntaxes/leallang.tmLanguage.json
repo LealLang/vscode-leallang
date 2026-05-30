@@ -1,0 +1,313 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicolo-ribaudo/tmlanguage/main/tmlanguage.schema.json",
+  "name": "LealLang",
+  "scopeName": "source.leallang",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#ui-reference" },
+    { "include": "#component-declaration" },
+    { "include": "#keywords" },
+    { "include": "#builtin-types" },
+    { "include": "#ui-types" },
+    { "include": "#event-types" },
+    { "include": "#builtin-namespaces" },
+    { "include": "#function-declaration" },
+    { "include": "#constants-declaration" },
+    { "include": "#type-annotation" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.leallang",
+          "match": "#.*$"
+        },
+        {
+          "name": "comment.block.leallang",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "captures": {
+            "0": { "name": "punctuation.definition.comment.begin.leallang" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.comment.end.leallang" }
+          }
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.interpolated.leallang",
+          "begin": "\\$\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.leallang" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.leallang" }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.leallang",
+              "match": "\\\\."
+            },
+            {
+              "name": "meta.interpolation.leallang",
+              "begin": "\\{",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.interpolation.begin.leallang"
+                }
+              },
+              "end": "\\}",
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.interpolation.end.leallang"
+                }
+              },
+              "patterns": [{ "include": "source.leallang" }]
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.double.leallang",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.leallang" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.leallang" }
+          },
+          "patterns": [
+            {
+              "name": "constant.character.escape.leallang",
+              "match": "\\\\."
+            }
+          ]
+        },
+        {
+          "name": "string.quoted.single.leallang",
+          "match": "'(\\\\.|[^'\\\\])'",
+          "captures": {
+            "1": { "name": "constant.character.escape.leallang" }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.leallang",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.leallang",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.leallang",
+          "match": "\\b(if|else|switch|loop|in|step|while|break|continue|return|pass)\\b"
+        },
+        {
+          "name": "keyword.declaration.leallang",
+          "match": "\\b(func|type|const|package|import|pub|as|ref)\\b"
+        },
+        {
+          "name": "keyword.concurrency.leallang",
+          "match": "\\b(spawn|await|send|receive)\\b"
+        },
+        {
+          "name": "keyword.operator.logical.leallang",
+          "match": "\\b(and|or|not|is)\\b"
+        },
+        {
+          "name": "constant.language.leallang",
+          "match": "\\b(true|false|null)\\b"
+        }
+      ]
+    },
+    "builtin-types": {
+      "patterns": [
+        {
+          "name": "support.type.builtin.leallang",
+          "match": "\\b(char|string|int|float|bool|any|List|Dict|Task|Error)\\b"
+        }
+      ]
+    },
+    "ui-types": {
+      "patterns": [
+        {
+          "name": "support.type.ui.leallang",
+          "match": "\\b(Window|Button|Label|Image|TextInput|TextArea|Checkbox|RadioButton|Toggle|Slider|Dropdown|NumberInput|ProgressBar|Panel|ResizablePanel|Row|Col|Grid|ScrollPanel|StackLayout|Line|Tabs|MenuBar|Menu|MenuItem|MenuSeparator|ContextMenu|Toolbar|Modal|Table)\\b"
+        }
+      ]
+    },
+    "event-types": {
+      "patterns": [
+        {
+          "name": "support.type.event.leallang",
+          "match": "\\b(ClickEvent|HoverEvent|LeaveEvent|ScrollEvent|ResizeEvent|FocusEvent|ChangeEvent)\\b"
+        }
+      ]
+    },
+    "builtin-namespaces": {
+      "patterns": [
+        {
+          "name": "support.namespace.builtin.leallang",
+          "match": "\\b(console|file|window|msg|json|modal|toast|timer|colors|dock|orientation|toast_type)\\b"
+        }
+      ]
+    },
+    "ui-reference": {
+      "patterns": [
+        {
+          "name": "entity.name.type.reference.ui.leallang",
+          "match": "@(Window|Button|Label|Image|TextInput|TextArea|Checkbox|RadioButton|Toggle|Slider|Dropdown|NumberInput|ProgressBar|Panel|ResizablePanel|Row|Col|Grid|ScrollPanel|StackLayout|Line|Tabs|MenuBar|Menu|MenuItem|MenuSeparator|ContextMenu|Toolbar|Modal|Table)(\\[)([a-z_][a-z0-9_]*)(\\])",
+          "captures": {
+            "1": { "name": "support.type.ui.leallang" },
+            "2": { "name": "punctuation.definition.bracket.begin.leallang" },
+            "3": { "name": "entity.other.attribute-name.id.leallang" },
+            "4": { "name": "punctuation.definition.bracket.end.leallang" }
+          }
+        },
+        {
+          "name": "punctuation.definition.ui-reference.leallang",
+          "match": "@"
+        }
+      ]
+    },
+    "component-declaration": {
+      "patterns": [
+        {
+          "name": "meta.component.declaration.leallang",
+          "match": "\\b(Window|Button|Label|Image|TextInput|TextArea|Checkbox|RadioButton|Toggle|Slider|Dropdown|NumberInput|ProgressBar|Panel|ResizablePanel|Row|Col|Grid|ScrollPanel|StackLayout|Line|Tabs|MenuBar|Menu|MenuItem|MenuSeparator|ContextMenu|Toolbar|Modal|Table)(\\[)([a-z_][a-z0-9_]*)(\\])",
+          "captures": {
+            "1": { "name": "support.type.ui.leallang" },
+            "2": { "name": "punctuation.definition.bracket.begin.leallang" },
+            "3": { "name": "entity.other.attribute-name.id.leallang" },
+            "4": { "name": "punctuation.definition.bracket.end.leallang" }
+          }
+        }
+      ]
+    },
+    "function-declaration": {
+      "patterns": [
+        {
+          "name": "meta.function.declaration.leallang",
+          "match": "\\b(func)\\s+([a-z_][a-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.leallang" },
+            "2": { "name": "entity.name.function.leallang" }
+          }
+        },
+        {
+          "name": "meta.actor.declaration.leallang",
+          "match": "\\b(spawn)\\s+([a-z_][a-z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.concurrency.leallang" },
+            "2": { "name": "entity.name.function.actor.leallang" }
+          }
+        }
+      ]
+    },
+    "constants-declaration": {
+      "patterns": [
+        {
+          "name": "meta.const.declaration.leallang",
+          "match": "\\b(const)\\s+([A-Z][A-Z0-9_]*)",
+          "captures": {
+            "1": { "name": "keyword.declaration.leallang" },
+            "2": { "name": "variable.other.constant.leallang" }
+          }
+        }
+      ]
+    },
+    "type-annotation": {
+      "patterns": [
+        {
+          "name": "meta.type.annotation.leallang",
+          "match": "(:)\\s*([A-Z][a-zA-Z0-9]*)(\\?)?",
+          "captures": {
+            "1": { "name": "punctuation.separator.type.annotation.leallang" },
+            "2": { "name": "support.type.leallang" },
+            "3": { "name": "keyword.operator.nullable.leallang" }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.arrow.leallang",
+          "match": "->"
+        },
+        {
+          "name": "keyword.operator.range.leallang",
+          "match": "\\.\\.<|\\.\\."
+        },
+        {
+          "name": "keyword.operator.comparison.leallang",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.leallang",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.leallang",
+          "match": "[+\\-*/%]"
+        },
+        {
+          "name": "keyword.operator.nullable.leallang",
+          "match": "\\?"
+        },
+        {
+          "name": "keyword.operator.pipe.leallang",
+          "match": "\\|"
+        },
+        {
+          "name": "keyword.operator.ui-reference.leallang",
+          "match": "@"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.bracket.round.leallang",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.bracket.square.leallang",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.bracket.curly.leallang",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.separator.colon.leallang",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.separator.comma.leallang",
+          "match": ","
+        },
+        {
+          "name": "punctuation.accessor.dot.leallang",
+          "match": "\\."
+        }
+      ]
+    }
+  }
+}

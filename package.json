@@ -1,0 +1,34 @@
+{
+  "name": "leallang",
+  "displayName": "LealLang",
+  "description": "Syntax highlighting for LealLang (.ll) files",
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "leallang",
+        "aliases": [
+          "LealLang",
+          "leallang"
+        ],
+        "extensions": [
+          ".ll"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "leallang",
+        "scopeName": "source.leallang",
+        "path": "./syntaxes/leallang.tmLanguage.json"
+      }
+    ]
+  }
+}
